@@ -17,13 +17,23 @@ export function Sidebar({ mode = 'full' }: { mode?: 'full' | 'stats' }) {
   useEffect(() => {
     let isMounted = true;
 
-    fetch('/api/stats')
+    const apiUrl = import.meta.env.VITE_STATS_API_URL || '/api/stats';
+    const staticUrl = `${import.meta.env.BASE_URL}stats.json`;
+
+    fetch(apiUrl)
       .then((response) => response.ok ? response.json() : Promise.reject())
       .then((data: LiveStats) => {
         if (isMounted) setLiveStats(data);
       })
       .catch(() => {
-        // Static character values remain visible when an external service is unavailable.
+        return fetch(staticUrl)
+          .then((response) => response.ok ? response.json() : Promise.reject())
+          .then((data: LiveStats) => {
+            if (isMounted) setLiveStats(data);
+          })
+          .catch(() => {
+            // Static character values remain visible when an external service is unavailable.
+          });
       });
 
     return () => {
