@@ -7,6 +7,100 @@ import * as dotenv from "dotenv";
 dotenv.config();
 
 const ai = new GoogleGenAI({ apiKey: process.env.GEMINI_API_KEY });
+const STATS_CACHE_MS = 10 * 60 * 1000;
+let statsCache: { expiresAt: number; data: LiveStats } | null = null;
+
+type LiveStats = {
+  githubCommits?: number;
+  githubPullRequests?: number;
+  githubRepositories?: number;
+  leetcodeSolved?: number;
+  leetcodeRating?: number;
+  fetchedAt: string;
+};
+
+async function fetchJson(url: string, options?: RequestInit) {
+  const response = await fetch(url, {
+    ...options,
+    signal: AbortSignal.timeout(8000),
+  });
+
+  if (!response.ok) {
+    throw new Error(`${response.status} ${response.statusText}`);
+  }
+
+  return response.json() as Promise<Record<string, any>>;
+}
+
+async function fetchLiveStats(): Promise<LiveStats> {
+  const githubUsername = process.env.GITHUB_USERNAME || 'samshatan';
+  const leetcodeUsername = process.env.LEETCODE_USERNAME || 'samshatan';
+  const githubHeaders: HeadersInit = {
+    Accept: 'application/vnd.github+json',
+    'X-GitHub-Api-Version': '2022-11-28',
+  };
+
+  if (process.env.GITHUB_TOKEN) {
+    githubHeaders.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+  }
+
+  const stats: LiveStats = { fetchedAt: new Date().toISOString() };
+
+  try {
+    const profile = await fetchJson(`https://api.github.com/users/${githubUsername}`, {
+      headers: githubHeaders,
+    });
+    stats.githubRepositories = profile.public_repos;
+  } catch (error) {
+    console.error('Could not fetch GitHub profile:', error);
+  }
+
+  try {
+    const pullRequests = await fetchJson(
+      `https://api.github.com/search/issues?q=author:${encodeURIComponent(githubUsername)}+type:pr`,
+      { headers: githubHeaders },
+    );
+    stats.githubPullRequests = pullRequests.total_count;
+  } catch (error) {
+    console.error('Could not fetch GitHub pull requests:', error);
+  }
+
+  try {
+    const commits = await fetchJson(
+      `https://api.github.com/search/commits?q=author:${encodeURIComponent(githubUsername)}`,
+      { headers: githubHeaders },
+    );
+    stats.githubCommits = commits.total_count;
+  } catch (error) {
+    console.error('Could not fetch GitHub commits:', error);
+  }
+
+  try {
+    const leetcode = await fetchJson('https://leetcode.com/graphql', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Referer: 'https://leetcode.com/' },
+      body: JSON.stringify({
+        query: `query userStats($username: String!) {
+          matchedUser(username: $username) {
+            submitStatsGlobal { acSubmissionNum { difficulty count } }
+          }
+          userContestRanking(username: $username) { rating }
+        }`,
+        variables: { username: leetcodeUsername },
+      }),
+    });
+    const submissions = leetcode.data?.matchedUser?.submitStatsGlobal?.acSubmissionNum;
+    const allProblems = submissions?.find((entry: { difficulty: string }) => entry.difficulty === 'All');
+    const rating = leetcode.data?.userContestRanking?.rating;
+
+    if (typeof allProblems?.count === 'number') stats.leetcodeSolved = allProblems.count;
+    if (typeof rating === 'number') stats.leetcodeRating = Math.round(rating);
+  } catch (error) {
+    console.error('Could not fetch LeetCode stats:', error);
+  }
+
+  return stats;
+}
 
 const SAGE_SYSTEM_PROMPT = `
 You are the "Elder Sage of the Code Repository", a wise and slightly eccentric fantasy NPC.
@@ -31,6 +125,21 @@ async function startServer() {
   const PORT = 3000;
 
   app.use(express.json());
+
+  app.get('/api/stats', async (_req, res) => {
+    try {
+      if (statsCache && statsCache.expiresAt > Date.now()) {
+        return res.json(statsCache.data);
+      }
+
+      const data = await fetchLiveStats();
+      statsCache = { data, expiresAt: Date.now() + STATS_CACHE_MS };
+      return res.json(data);
+    } catch (error) {
+      console.error('Error fetching live stats:', error);
+      return res.status(503).json({ error: 'Live stats are temporarily unavailable.' });
+    }
+  });
 
   // API route for the Sage's Corner
   app.post("/api/sage", async (req, res) => {

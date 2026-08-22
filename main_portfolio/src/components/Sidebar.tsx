@@ -1,8 +1,44 @@
+import { useEffect, useState } from 'react';
 import { inventoryItems } from '../data/inventory';
 import { characterStats } from '../data/character';
 import { BannerPanel } from './BannerPanel';
 
+type LiveStats = {
+  githubCommits?: number;
+  githubPullRequests?: number;
+  githubRepositories?: number;
+  leetcodeSolved?: number;
+  leetcodeRating?: number;
+};
+
 export function Sidebar({ mode = 'full' }: { mode?: 'full' | 'stats' }) {
+  const [liveStats, setLiveStats] = useState<LiveStats>({});
+
+  useEffect(() => {
+    let isMounted = true;
+
+    fetch('/api/stats')
+      .then((response) => response.ok ? response.json() : Promise.reject())
+      .then((data: LiveStats) => {
+        if (isMounted) setLiveStats(data);
+      })
+      .catch(() => {
+        // Static character values remain visible when an external service is unavailable.
+      });
+
+    return () => {
+      isMounted = false;
+    };
+  }, []);
+
+  const liveValues: Record<string, number | undefined> = {
+    'Git Commits (XP)': liveStats.githubCommits,
+    'Quests (PRs) Cleared': liveStats.githubPullRequests,
+    'Artifacts (Repos) Forged': liveStats.githubRepositories,
+    'Dungeon Puzzles (LC Solved)': liveStats.leetcodeSolved,
+    'Combat Power (LC Rating)': liveStats.leetcodeRating,
+  };
+
   return (
     <aside className="lg:col-span-4 flex flex-col gap-6">
       {mode === 'full' && (
@@ -39,7 +75,9 @@ export function Sidebar({ mode = 'full' }: { mode?: 'full' | 'stats' }) {
           {characterStats.rows.map((row) => (
             <li key={row.label} className="flex justify-between gap-3 border-b border-amber-200/60 pb-1">
               <strong>{row.label}:</strong>
-              <span className="text-right shrink-0">{row.value}</span>
+              <span className="text-right shrink-0">
+                {(liveValues[row.label] ?? row.value).toLocaleString()}
+              </span>
             </li>
           ))}
         </ul>
