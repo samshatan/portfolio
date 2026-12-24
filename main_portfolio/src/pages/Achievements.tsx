@@ -34,6 +34,29 @@ const strengths = [
   }
 ];
 
+const achievements = [
+  {
+    title: "LeetCode",
+    detail: "500+ problems solved · Contest rating 1828 · Top 7.34% globally",
+    note: "40 contests",
+  },
+  {
+    title: "365-Day Streak",
+    detail: "Earned the 365-day streak badge on LeetCode.",
+    note: "LeetCode",
+  },
+  {
+    title: "Data Structures & Algorithms",
+    detail: "Solved 1,000+ DSA problems across LeetCode, CSES, and other platforms.",
+    note: "1,000+ solved",
+  },
+  {
+    title: "RIFT Hackathon Finalist",
+    detail: "Finalist at a national-level hackathon organized by Physics Wallah.",
+    note: "2026",
+  },
+];
+
 export function Achievements() {
   return (
     <motion.div 
@@ -43,10 +66,25 @@ export function Achievements() {
       className="flex flex-col gap-6"
     >
       <header className="text-center mb-6">
-        <h1 className="text-4xl mb-2 text-amber-950 fantasy-font">Strengths</h1>
-        <p className="text-amber-800 italic">The tools and working principles behind my projects.</p>
+        <h1 className="text-4xl mb-2 text-amber-950 fantasy-font">Achievements & Strengths</h1>
+        <p className="text-amber-800 italic">Milestones, practice, and the principles behind my projects.</p>
       </header>
 
+      <BannerPanel title="Milestones">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {achievements.map((achievement) => (
+            <article key={achievement.title} className="satchel-card flex-col !items-stretch">
+              <div className="flex justify-between items-start gap-3">
+                <h3 className="fantasy-font text-lg text-amber-950">{achievement.title}</h3>
+                <span className="text-xs text-amber-800 whitespace-nowrap">{achievement.note}</span>
+              </div>
+              <p className="text-sm text-gray-800 leading-relaxed">{achievement.detail}</p>
+            </article>
+          ))}
+        </div>
+      </BannerPanel>
+
+      <h2 className="text-2xl text-amber-950 fantasy-font text-center">Strengths</h2>
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         {strengths.map((achieve, idx) => (
           <OrnateWrapper key={idx} className={`p-6 flex flex-col gap-3 transition-transform hover:scale-105 ${achieve.color.split(' ')[2]}`}>

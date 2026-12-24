@@ -1,6 +1,44 @@
 import { publicUrl } from '../lib/publicUrl';
 
-export const projects = [
+type Project = {
+  title: string;
+  guild: string;
+  details: string;
+  highlights: string[];
+  tech: string[];
+  image?: string;
+  url?: string;
+  githubUrl?: string;
+  demoUrl?: string;
+};
+
+export const projects: Project[] = [
+  {
+    title: "SkinFuseNet",
+    guild: "Multimodal Skin Lesion Classification",
+    details: "A 7-class skin-lesion classifier for HAM10000 that fuses image features from EfficientNetV2 and Swin Transformer V2 with clinical metadata encoded by BERT, trained with Sharpness-Aware Minimization (SAM).",
+    highlights: [
+      "The resume-reported class-balanced sampler reached 84.66% validation accuracy and 75.2% validation macro-F1",
+      "Added Grad-CAM explanations and served image-upload predictions through a FastAPI backend and React.js frontend",
+    ],
+    tech: ["Python", "PyTorch", "FastAPI", "React.js"],
+    image: publicUrl("projects/skinfusenet-benchmarks.png"),
+    githubUrl: "https://github.com/Sanasaifi786/SkinFuseNet",
+  },
+  {
+    title: "AI-Powered Pharmacogenomic Clinical Decision System",
+    guild: "Clinical Decision Support",
+    details: "Converts genomic VCF files into drug-gene risk insights and dosage recommendations based on CPIC guidelines.",
+    highlights: [
+      "Designed a VCF parser, deterministic rule-based risk engine, and LLM explanation pipeline with Gemini-to-Llama 3 fallback",
+      "Implemented phenotype-based dosing for six drug-gene pairs; the LLM provides explanations and does not make clinical decisions",
+      "Built a React dashboard with real-time analysis, a genome chatbot, and one-click PDF/JSON report export",
+    ],
+    tech: ["Python", "FastAPI", "React.js", "Gemini", "Llama 3"],
+    image: publicUrl("projects/pharmacogenomic-dashboard.png"),
+    githubUrl: "https://github.com/samshatan/AI-Powered-Pharmacogenomic-Clinical-Decision-Support-System",
+    demoUrl: "https://genrx.vercel.app/",
+  },
   {
     title: "Find-Movie",
     guild: "HTML and CSS",
@@ -42,15 +80,14 @@ export const projects = [
     url: "https://github.com/samshatan/Todo-App",
   },
   {
-    title: "Plant Selling Platform",
-    guild: "Web Application",
-    details: "A full-stack application for browsing and purchasing plants, with user authentication and a shopping cart.",
+    title: "Nursery E-Commerce Platform",
+    guild: "Full-Stack Multi-Vendor Marketplace",
+    details: "A deployed plant marketplace with Admin, Seller, and User roles, JWT authentication, Google OAuth 2.0, and role-based access control for REST APIs.",
     highlights: [
-      "Implemented user authentication and product catalog",
-      "Built a shopping cart and checkout flow with React and Node.js",
-      "Practiced integrating front-end and back-end technologies",
+      "Integrated Razorpay payments with server-side signature verification, cart, order tracking, and paginated product/order queries",
+      "Added an AI chatbot for plant-care recommendations and customer support",
     ],
-    tech: ["React", "TypeScript", "Node.js", "Express", "MongoDB"],
+    tech: ["MongoDB", "Express.js", "React.js", "Node.js", "Tailwind CSS", "JWT", "Google OAuth 2.0"],
     image: publicUrl("projects/plantselling.jpg"),
     url: "https://onlinenursery.in"
   },
@@ -68,15 +105,14 @@ export const projects = [
     url: "https://samshatan.github.io/Game-Dev-Learning/index.html",
   },
   {
-    title: "Parcel Delivery Website",
-    guild: "Web Application",
-    details: "A parcel delivery website for tracking shipments and accessing essential delivery information through a clear, user-friendly interface.",
+    title: "Parcel — P2P Shipping Platform",
+    guild: "Full-Stack Team Project · Team of 6",
+    details: "A peer-to-peer shipping platform. Led a six-person team, wrote the API contract for 40+ endpoints, and built core backend modules.",
     highlights: [
-      "Designed and built a focused parcel delivery experience",
-      "Created clear navigation for accessing shipment information",
-      "Available online at officialparcel.com",
+      "Built OTP login with Redis, JWT access/refresh rotation and revocation, and shipment and payment APIs",
+      "Implemented the Razorpay payment flow with webhook signature verification; confirmed payment triggers courier booking",
     ],
-    tech: ["React", "TypeScript", "Tailwind CSS", "Node.js", "MongoDB"],
+    tech: ["React", "TypeScript", "Node.js", "Express.js", "PostgreSQL", "Redis", "Razorpay"],
     image: publicUrl("projects/parcel.jpg"),
     url: "https://www.officialparcel.com",
   },

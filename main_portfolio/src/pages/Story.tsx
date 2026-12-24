@@ -54,6 +54,33 @@ export function Story() {
           </div>
         </div>
       </BannerPanel>
+
+      <BannerPanel title="Education">
+        <div className="flex flex-col gap-4">
+          <article className="satchel-card flex-col !items-stretch">
+            <div className="flex flex-col sm:flex-row sm:justify-between gap-1">
+              <h3 className="fantasy-font text-lg text-amber-950">
+                Bachelor of Technology in Information Technology
+              </h3>
+              <span className="text-sm text-amber-800 whitespace-nowrap">Nov 2023 – Jul 2027</span>
+            </div>
+            <p className="text-sm text-amber-800">ABES Engineering College, Ghaziabad</p>
+            <p className="text-sm text-gray-800">CGPA: 8.135 / 10.0</p>
+          </article>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <article className="satchel-card flex-col !items-stretch">
+              <h3 className="fantasy-font text-lg text-amber-950">Class 12</h3>
+              <p className="text-sm text-amber-800">Kendriya Vidyalaya, Raebareli · 2022</p>
+              <p className="text-sm text-gray-800">Percentage: 92.4%</p>
+            </article>
+            <article className="satchel-card flex-col !items-stretch">
+              <h3 className="fantasy-font text-lg text-amber-950">Class 10</h3>
+              <p className="text-sm text-amber-800">Kendriya Vidyalaya, Raebareli · 2020</p>
+              <p className="text-sm text-gray-800">Percentage: 88.4%</p>
+            </article>
+          </div>
+        </div>
+      </BannerPanel>
     </motion.div>
   );
 }

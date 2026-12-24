@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { BannerPanel } from '../components/BannerPanel';
-import { Code2, Github, Globe, Instagram, Linkedin, Mail, Send } from 'lucide-react';
+import { Code2, Github, Globe, Instagram, Linkedin, Mail, Phone, Send } from 'lucide-react';
 
 export function Contact() {
   return (
@@ -53,6 +53,13 @@ export function Contact() {
 
         <BannerPanel title="Where to Find Me" className="lg:col-span-2">
           <div className="flex flex-col gap-3">
+            <a href="tel:+917903516362" className="find-me-card">
+              <Phone size={18} className="text-amber-800 shrink-0" />
+              <div>
+                <h3 className="font-bold text-amber-950 text-sm">Phone</h3>
+                <p className="text-sm text-amber-800">+91 7903516362</p>
+              </div>
+            </a>
             <a href="mailto:sameermaurya97044@gmail.com" className="find-me-card">
               <Mail size={18} className="text-amber-800 shrink-0" />
               <div>

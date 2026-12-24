@@ -62,3 +62,26 @@ export const inventoryItems = [
     details: "Using containerization to create consistent development environments and streamline deployment." 
   }
 ];
+
+export const skillCategories = [
+  {
+    title: "Languages",
+    skills: ["Java", "Python", "JavaScript"],
+  },
+  {
+    title: "Frontend",
+    skills: ["React.js", "HTML5", "CSS3", "Tailwind CSS", "TypeScript"],
+  },
+  {
+    title: "Backend & APIs",
+    skills: ["Node.js", "Express.js", "FastAPI", "REST APIs", "JWT", "OAuth 2.0"],
+  },
+  {
+    title: "Databases & Tools",
+    skills: ["MongoDB", "MySQL", "PostgreSQL", "Redis", "Git", "GitHub", "Postman", "Docker"],
+  },
+  {
+    title: "Core Concepts & Learning",
+    skills: ["Data Structures & Algorithms", "OOP", "DBMS", "Operating Systems", "Computer Networks", "Spring Boot (Learning)"],
+  },
+];

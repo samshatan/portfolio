@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
 import { BannerPanel } from '../components/BannerPanel';
-import { inventoryItems } from '../data/inventory';
+import { inventoryItems, skillCategories } from '../data/inventory';
 import { Search, Sparkles } from 'lucide-react';
 
 const hiddenArtifacts = [
@@ -69,6 +69,26 @@ export function Inventory() {
         <h1 className="text-4xl md:text-5xl mb-2 text-amber-950 fantasy-font">Inventory</h1>
         <p className="text-amber-800 italic">Everything carried in the adventurer's satchel</p>
       </header>
+
+      <BannerPanel title="Skill Tree">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {skillCategories.map((category) => (
+            <section key={category.title} className="toc-card">
+              <h3 className="fantasy-font text-lg text-amber-950 mb-3">{category.title}</h3>
+              <div className="flex flex-wrap gap-2">
+                {category.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="text-xs text-amber-900 bg-[#f8f1e3] border border-amber-300/70 rounded-full px-3 py-1"
+                  >
+                    {skill}
+                  </span>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </BannerPanel>
 
       <BannerPanel title="The Satchel">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
